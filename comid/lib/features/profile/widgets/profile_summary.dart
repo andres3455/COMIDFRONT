@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/supabase_client.dart';

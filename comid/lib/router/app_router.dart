@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/login_screen.dart';
@@ -6,7 +5,6 @@ import '../features/auth/register_screen.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/feed/feed_screen.dart';
 import '../features/profile/profile_screen.dart';
-import '../shared/widgets/app_bottom_nav.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
