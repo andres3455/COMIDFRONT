@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'dart:ui' as ui;
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key, required this.onSubmit});
@@ -67,7 +68,7 @@ class _LoginFormState extends State<LoginForm> {
                 ),
                 TextButton(
                   onPressed: () {},
-                  child: const Text('¿Olvidaste tu contraseña?'),
+                  child: const Text('¿Olvidaste tu contraseña?')
                 ),
               ],
             ),
@@ -75,6 +76,9 @@ class _LoginFormState extends State<LoginForm> {
         ),
         FilledButton(
           onPressed: _submit,
+          style: FilledButton.styleFrom(
+            backgroundColor: const ui.Color.fromARGB(255, 255, 0, 0),
+          ),
           child: const Text('Iniciar sesión'),
         ),
       ],

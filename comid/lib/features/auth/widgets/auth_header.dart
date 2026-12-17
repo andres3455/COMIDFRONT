@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'comid_image.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key});
@@ -6,27 +7,19 @@ class AuthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
 
     return Column(
       spacing: 16,
       children: [
         Container(
-          width: 80,
-          height: 80,
+          width: 150,
+          height: 150,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: scheme.primary,
+            color: const Color.fromARGB(255, 255, 0, 0),
             borderRadius: BorderRadius.circular(16),
           ),
-          child: Text(
-            'COMID',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onPrimary,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
+          child: const ComidImage()
         ),
         Column(
           spacing: 4,
@@ -39,7 +32,7 @@ class AuthHeader extends StatelessWidget {
               'Inicia sesión para descubrir y disfrutar de COMID',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+                  ?.copyWith(color: const Color.fromARGB(255,255,0,0)),
             ),
           ],
         ),

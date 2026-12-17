@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_drawing/path_drawing.dart';
 
+import '../../core/supabase_client.dart';
+
 import 'logo_paths.dart';
 
 /// Velocidad de la animación: 1.0 = normal, 1.5 = más rápida, etc.
@@ -13,9 +15,6 @@ bool splashCompleted = false;
 
 /// Segundos que se queda el logo completo antes de pasar al login.
 const double _holdSeconds = 0.8;
-
-/// Color de fondo (terracota original del diseño).
-const Color _background = Color(0xFFB24726);
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -28,8 +27,10 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
-  static final double _drawSeconds =
-      _parts.fold<double>(0, (sum, p) => sum + p.duration);
+  static final double _drawSeconds = _parts.fold<double>(
+    0,
+    (sum, p) => sum + p.duration,
+  );
   static final double _totalSeconds = _drawSeconds + _holdSeconds;
 
   @override
@@ -43,7 +44,8 @@ class _SplashScreenState extends State<SplashScreen>
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed && mounted) {
         splashCompleted = true;
-        context.go('/login');
+        final hasSession = supabase.auth.currentSession != null;
+        context.go(hasSession ? '/feed' : '/login');
       }
     });
   }
@@ -57,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: const ui.Color.fromARGB(255, 255, 0, 0),
       body: Center(
         child: FractionallySizedBox(
           widthFactor: 0.94,
@@ -97,9 +99,7 @@ class _Part {
     this.strokeWidth = 2,
   }) : path = parseSvgPathData(data) {
     if (evenOdd) path.fillType = ui.PathFillType.evenOdd;
-    length = path
-        .computeMetrics()
-        .fold<double>(0, (sum, m) => sum + m.length);
+    length = path.computeMetrics().fold<double>(0, (sum, m) => sum + m.length);
   }
 
   final Path path;

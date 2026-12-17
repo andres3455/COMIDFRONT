@@ -2,7 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/login_screen.dart';
+import '../features/auth/register_screen.dart';
 import '../features/splash/splash_screen.dart';
+import '../features/feed/feed_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../shared/widgets/app_bottom_nav.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
@@ -27,22 +31,19 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/registro',
       name: 'registro',
-      builder: (context, state) => const _Placeholder('Registro'),
+      builder: (context, state) => const RegisterScreen(),
     ),
     GoRoute(
       path: '/feed',
       name: 'feed',
-      builder: (context, state) => const _Placeholder('Feed de descubrimiento'),
+      builder: (context, state) => const FeedScreen(),
     ),
+    
+    GoRoute(
+      path: '/perfil',
+      name: 'perfil',
+      builder: (context, state) => const ProfileScreen(),
+    ),
+    
   ],
 );
-
-// Pantallas temporales hasta que las construyamos
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.title);
-  final String title;
-
-  @override
-  Widget build(BuildContext context) =>
-      Scaffold(body: Center(child: Text(title)));
-}

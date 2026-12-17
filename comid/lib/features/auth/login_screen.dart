@@ -6,9 +6,34 @@ import 'widgets/auth_header.dart';
 import 'widgets/login_form.dart';
 import 'widgets/or_divider.dart';
 import 'widgets/social_button.dart';
+import '../../../features/auth/data/auth_repository.dart';
+import '../../../core/api_client.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _auth = AuthRepository();
+  bool _loading = false;
+
+  Future<void> _login(String email, String password) async {
+    if (_loading) return;
+    setState(() => _loading = true);
+    try {
+      await _auth.signIn(email: email, password: password);
+      if (mounted) context.go('/feed');
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +77,7 @@ class LoginScreen extends StatelessWidget {
                     const OrDivider(),
 
                     LoginForm(
-                      onSubmit: (email, password) => context.go('/feed'),
+                      onSubmit: (email, password) => _login(email, password),
                     ),
 
                     Row(
@@ -60,8 +85,9 @@ class LoginScreen extends StatelessWidget {
                       children: [
                         Text(
                           '¿No tienes una cuenta?',
-                          style: theme.textTheme.bodyMedium
-                              ?.copyWith(color: scheme.onSurfaceVariant),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                         TextButton(
                           onPressed: () => context.go('/registro'),
