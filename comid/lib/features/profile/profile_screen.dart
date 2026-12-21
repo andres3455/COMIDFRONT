@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'widgets/account_mode_card.dart';
 import '../../shared/widgets/app_bottom_nav.dart';
 import '../auth/data/auth_repository.dart';
 import 'widgets/profile_summary.dart';
@@ -41,12 +42,15 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       Text(
                         'Perfil y Ajustes',
-                        style: theme.textTheme.titleLarge
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.edit_note_rounded,
-                            color: scheme.primary),
+                        icon: Icon(
+                          Icons.edit_note_rounded,
+                          color: scheme.primary,
+                        ),
                         onPressed: () {},
                       ),
                     ],
@@ -64,6 +68,7 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         const ProfileSummary(),
                         const StatsRow(),
+                        const AccountModeCard(),
                         const SettingsSection(
                           title: 'Cuenta',
                           items: [
